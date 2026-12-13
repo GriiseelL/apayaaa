@@ -78,7 +78,7 @@ const CONFIG = {
     judulUcapan: "Happy Birthday",
     teksPembuka: "Hari ini ada hari istimewa… hari lahirnya orang yang bikin hariku selalu lebih ceria.",
     harapan: [
-      "i wish u always happy, healthy and hoki hehee.",
+      "i wish u always happy, healthy, and hoki hehee.",
       "i wish u get all of ur wish.",
       "n i wish u don't forget me."
     ],
