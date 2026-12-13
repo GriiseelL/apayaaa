@@ -108,21 +108,21 @@ const CONFIG = {
       judul: "Masa ini, nanti, dan masa indah lainnya",
       artis: "Nuca",
       alasan: "Dengerin deh mbak lirik nya, it's real. sebelum aku ke pare aku sempet berdoa semoga aku ketemu orang yg aku inginkan menjadi teman, dan ternyata ituu terjawab mwehehe",
-      src: "data/lagu/nuca.mp3",
+      src: "data/lagu/NUCA.mp3",
       url: ""
     },
     {
       judul: "Kau lukis aku",
       artis: "Dimas M",
       alasan: "Lirik nya udah ngewakilin hehee.",
-      src: "data/lagu/dimas.mp3",
+      src: "data/lagu/DIMAS.mp3",
       url: ""
     },
     {
       judul: "Sekarang hingga kita tua",
       artis: "Dimas M",
       alasan: "Pas itu beneran berasa orang paling ngenes wkwkwk, ga ketrima ptn, lulus dengan bad experience, dan berakhir kabur dari realita wkwkwk. teruss mbak intan datang deh yang bikin aku tidak jadi mati rasa hehee.",
-      src: "data/lagu/dimasm.mp3",
+      src: "data/lagu/dimasM.mp3",
       url: ""
     }
     // Kalau lagunya hanya ada di YouTube/Spotify:
