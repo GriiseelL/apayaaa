@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ada Kado Buat Kamu!</title>
+  <meta name="description" content="Website kado ulang tahun spesial — buka PIN-nya dan jelajahi isinya!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="decor-item d1">🎈</span>
+    <span class="decor-item d2">⭐</span>
+    <span class="decor-item d3">💜</span>
+    <span class="decor-item d4">🎀</span>
+    <span class="decor-item d5">✨</span>
+  </div>
+
+  <!-- ===== LAYAR PIN (ala kunci layar HP) ===== -->
+  <section id="layar-pin" class="screen screen-pin active" data-route="pin">
+    <div class="pin-side pin-side-left" aria-hidden="true"><span>🎂</span><small>buat kamu 💜</small></div>
+    <div class="pin-side pin-side-right" aria-hidden="true"><span>🎁</span><small>semangat ya!</small></div>
+    <div class="pin-wrap">
+      <!-- <p id="pinClock" class="pin-clock" aria-hidden="true">--:--</p>
+      <p id="pinDate" class="pin-date" aria-hidden="true"></p> -->
+      <div class="gift-emoji" aria-hidden="true">🎁</div>
+      <h1 class="pin-title">Ada kado buat kamu!</h1>
+      <p class="pin-sub">Masukkan PIN untuk membuka kadonya…</p>
+      <form id="pinForm" novalidate>
+        <label class="sr-only" for="pinInput">PIN kamu</label>
+        <input id="pinInput" class="pin-input-hidden" name="pin" type="text" inputmode="numeric" pattern="[0-9]*"
+               autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pinHint">
+        <div id="pinDots" class="pin-dots" role="img" aria-label="PIN belum terisi"></div>
+        <p id="pinStatus" class="sr-only" aria-live="polite"></p>
+        <div class="keypad" id="keypad" aria-label="Keypad PIN">
+          <button type="button" class="pin-key" data-pin-key="1">1</button>
+          <button type="button" class="pin-key" data-pin-key="2">2</button>
+          <button type="button" class="pin-key" data-pin-key="3">3</button>
+          <button type="button" class="pin-key" data-pin-key="4">4</button>
+          <button type="button" class="pin-key" data-pin-key="5">5</button>
+          <button type="button" class="pin-key" data-pin-key="6">6</button>
+          <button type="button" class="pin-key" data-pin-key="7">7</button>
+          <button type="button" class="pin-key" data-pin-key="8">8</button>
+          <button type="button" class="pin-key" data-pin-key="9">9</button>
+          <span class="pin-key-spacer" aria-hidden="true"></span>
+          <button type="button" class="pin-key" data-pin-key="0">0</button>
+          <button type="button" class="pin-key pin-key-delete" data-pin-key="backspace" aria-label="Hapus digit terakhir">⌫</button>
+        </div>
+      </form>
+      <!-- <p id="pinHint" class="pin-hint">Psst… PIN-nya tanya ke orang yang ngasih kado ya! 😉</p> -->
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="layar-menu" class="screen" data-route="menu">
+    <header class="menu-head">
+      <p class="menu-eyebrow"> this is for uu hehe </p>
+      <h1 id="menuTitle" class="menu-title">Nama Teman</h1>
+      <p class="menu-sub">Choose one by onee yaw…</p>
+    </header>
+    <nav class="menu-grid" aria-label="Menu kado">
+      <a class="menu-card" href="#cerita">
+        <span class="menu-icon" aria-hidden="true">📌</span>
+        <span class="menu-name">our story</span>
+        <span class="menu-desc">Papan kenangan kita berdua</span>
+      </a>
+      <a class="menu-card" href="#birthday">
+        <span class="menu-icon" aria-hidden="true">🎂</span>
+        <span class="menu-name">birthday</span>
+        <span class="menu-desc">Hari istimewa buat muu</span>
+      </a>
+      <a class="menu-card" href="#letter">
+        <span class="menu-icon" aria-hidden="true">💌</span>
+        <span class="menu-name">letter</span>
+        <span class="menu-desc">Surat untuk muu</span>
+      </a>
+      <a class="menu-card" href="#lagu">
+        <span class="menu-icon" aria-hidden="true">🎵</span>
+        <span class="menu-name">song for u</span>
+        <span class="menu-desc">Lagu-lagu pilihan untukmu</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- ===== CERITA KITA ===== -->
+  <section id="layar-cerita" class="screen" data-route="cerita">
+    <div class="topbar">
+      <a class="btn-back" href="#menu">← Menu</a>
+      <button class="btn-mute" type="button" aria-label="Bisukan musik" aria-pressed="false">🔊</button>
+    </div>
+    <header class="page-head">
+      <h2>our story 📌</h2>
+      <p>From day one we meet!</p>
+    </header>
+    <div class="board" id="board">
+      <svg class="thread-svg" id="threadSvg" aria-hidden="true" focusable="false"></svg>
+      <div id="memoryList" class="memory-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== UR BIRTHDAY ===== -->
+  <section id="layar-birthday" class="screen screen-birthday" data-route="birthday">
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div id="warmGlow" class="warm-glow" aria-hidden="true"></div>
+    <div class="balloons" id="balloons" aria-hidden="true"></div>
+    <div class="bunting" id="bunting" aria-hidden="true"></div>
+    <div class="birthday-notes" id="birthdayNotes" aria-hidden="true"></div>
+    <div class="topbar">
+      <a class="btn-back" href="#menu">← Menu</a>
+      <button class="btn-mute" type="button" aria-label="Bisukan musik" aria-pressed="false">🔊</button>
+    </div>
+    <div class="birthday-center">
+      <div id="birthdayIntro" class="birthday-intro">
+        <p class="intro-stars" aria-hidden="true">⭐ 💜 ⭐</p>
+        <p id="birthdayIntroText" class="intro-text">Hari ini adalah hari istimewa…</p>
+        <button id="birthdayStartBtn" class="btn-primary birthday-start" type="button">Buka kejutannya 🎈</button>
+      </div>
+      <div id="birthdayJourney" class="birthday-journey hidden">
+        <h3 class="journey-title">Balon harapan 🎈</h3>
+        <p class="journey-sub">Ketuk tiap balonnya yaw… ada harapan untukmu di dalamnya.</p>
+        <div id="journeyBalloons" class="journey-balloons"></div>
+        <button id="birthdayNextBtn" class="btn-primary birthday-next hidden" type="button">Lanjut ke kuenya 🎂</button>
+      </div>
+      <div id="birthdayStageCake" class="birthday-stage-cake hidden">
+      <h2 id="birthdayTitle" class="birthday-title">Happy Birthday khazimatus intan ilmiyah!</h2>
+      <p id="birthdaySub" class="birthday-sub">Hari ini hari kamu… 🎉</p>
+      <div class="cake" id="cake">
+        <button id="candle" class="candle" type="button" aria-label="Tahan untuk meniup lilin, atau tekan Enter">
+          <span class="flame" aria-hidden="true"></span>
+          <span class="candle-stick" aria-hidden="true"></span>
+        </button>
+        <div class="cake-layer layer-top" aria-hidden="true"></div>
+        <div class="cake-layer layer-mid" aria-hidden="true"></div>
+        <div class="cake-layer layer-bottom" aria-hidden="true"></div>
+        <div class="cake-plate" aria-hidden="true"></div>
+      </div>
+      <p id="candleHint" class="candle-hint">Ketuk apinya untuk meniup lilin ya! 🕯️</p>
+      <p id="birthdayWish" class="birthday-wish hidden" role="status"></p>
+      <figure id="birthdayPhoto" class="birthday-photo hidden">
+        <img id="birthdayPhotoImg" alt="Foto kenangan favorit kita">
+        <figcaption id="birthdayPhotoCaption"></figcaption>
+      </figure>
+      <a id="birthdayToLetter" class="btn-birthday-letter hidden" href="#letter">Sekarang buka suratku 💌</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LETTER ===== -->
+  <section id="layar-letter" class="screen" data-route="letter">
+    <div class="topbar">
+      <a class="btn-back" href="#menu">← Menu</a>
+      <button class="btn-mute" type="button" aria-label="Bisukan musik" aria-pressed="false">🔊</button>
+    </div>
+    <header class="page-head">
+      <h2>Letter 💌</h2>
+      <p>there's letter for uu</p>
+    </header>
+    <div class="envelope-wrap">
+      <button id="envelopeBtn" class="envelope" type="button" aria-expanded="false" aria-controls="letterPaper" aria-label="Buka amplop surat">
+        <span class="env-body" aria-hidden="true"></span>
+        <span class="env-paper" aria-hidden="true">💌</span>
+        <span class="env-front" aria-hidden="true"></span>
+        <span class="env-flap" aria-hidden="true"></span>
+        <span class="env-seal" aria-hidden="true">♥</span>
+      </button>
+      <p id="envelopeHint" class="envelope-hint">Ketuk amplopnya untuk membuka surat…</p>
+      <article id="letterPaper" class="letter-paper hidden">
+        <button id="letterClose" class="letter-close" type="button" aria-label="Tutup surat dan kembali ke amplop">✕ Tutup surat</button>
+        <p id="letterSalam" class="letter-salam"></p>
+        <div id="letterBody" class="letter-body"></div>
+        <p id="letterSign" class="letter-sign"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== LAGU BUAT KAMU ===== -->
+  <section id="layar-lagu" class="screen" data-route="lagu">
+    <div class="topbar">
+      <a class="btn-back" href="#menu">← Menu</a>
+      <button class="btn-mute" type="button" aria-label="Bisukan musik" aria-pressed="false">🔊</button>
+    </div>
+    <header class="page-head">
+      <h2>The songs for youu 🎵</h2>
+      <p>These are the songs that describe you in my life.</p>
+    </header>
+    <div id="songList" class="song-list"></div>
+    <p class="lagu-note">🎧</p>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-12-08-website-kado-ulang-tahun.md
+Pre-flight: Task 1 produces CONFIG + layar ids; Task 3-5 consume them by the exact names in Interfaces — checked, consistent. No git repo in this folder (greenfield, not a git worktree), so the sdd-workspace/task-start/task-done scripts (which assume git) cannot run; ledger kept manually here instead.
+Task 1: Ruling: manual ledger + node static test script instead of git-based scripts — folder is not a git repo and PRD forbids npm for the product; a zero-dependency node check script proves the gates — cost if wrong: no git history to bisect, mitigated by the check script and final manual checklist.

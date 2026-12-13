@@ -1,0 +1,783 @@
+/* Tema ungu lucu — palet persis PRD bagian 6 */
+:root{
+  --ungu-900:#26215C;
+  --ungu-600:#534AB7;
+  --ungu-400:#7F77DD;
+  --ungu-200:#AFA9EC;
+  --ungu-100:#CECBF6;
+  --ungu-50:#EEEDFE;
+  --pink-benang:#D4537E;
+  --pin-merah:#A32D2D;
+  --kertas-kuning:#FAC775;
+  --kertas-pink:#F4C0D1;
+  --putih:#FFFFFF;
+  --bayangan:0 10px 24px rgba(38,33,92,.18);
+  --dibawah:calc(18px + env(safe-area-inset-bottom));
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Fredoka",system-ui,sans-serif;
+  color:var(--ungu-900);
+  background:linear-gradient(180deg,var(--ungu-50) 0%,var(--ungu-100) 100%);
+  min-height:100dvh;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2{font-family:"Fredoka",system-ui,sans-serif;margin:0}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink-benang);outline-offset:3px;border-radius:8px}
+.hidden{display:none !important}
+
+/* Dekorasi latar */
+.bg-decor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.decor-item{position:absolute;font-size:26px;opacity:.55;animation:melayang 7s ease-in-out infinite}
+.d1{left:6%;top:12%}.d2{right:10%;top:18%;animation-delay:-2s}
+.d3{left:12%;bottom:14%;animation-delay:-4s}.d4{right:7%;bottom:22%;animation-delay:-1s}
+.d5{left:46%;top:6%;animation-delay:-3s;font-size:20px}
+@keyframes melayang{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+
+/* Layar */
+.screen{
+  position:relative;z-index:1;display:none;
+  min-height:100dvh;
+  padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) var(--dibawah) calc(16px + env(safe-area-inset-left));
+}
+.screen.active{display:block;animation:naik .3s ease both}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- PIN ---------- */
+.pin-wrap{max-width:420px;margin:8dvh auto 0;text-align:center}
+.gift-emoji{font-size:76px;animation:goyang 2.4s ease-in-out infinite;display:inline-block}
+@keyframes goyang{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.05)}}
+.pin-title{font-size:clamp(30px,8vw,42px);font-weight:700;margin-top:8px}
+.pin-sub{margin-top:8px;font-size:17px}
+.pin-card{
+  margin-top:26px;background:var(--putih);border-radius:28px;box-shadow:var(--bayangan);
+  padding:26px 22px;display:flex;flex-direction:column;gap:14px;
+}
+.pin-card.shake{animation:getar .4s ease}
+@keyframes getar{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pin-label{font-weight:600;letter-spacing:.06em}
+#pinInput{
+  font-family:inherit;font-size:30px;font-weight:600;text-align:center;letter-spacing:.35em;
+  min-height:60px;border:3px solid var(--ungu-200);border-radius:18px;color:var(--ungu-900);
+  background:var(--ungu-50);padding:8px 8px 8px 14px;width:100%;
+}
+#pinInput:focus{border-color:var(--ungu-600);outline:none;box-shadow:0 0 0 4px var(--ungu-100)}
+.btn-primary{
+  min-height:56px;border:none;border-radius:999px;background:var(--ungu-600);color:var(--putih);
+  font-size:19px;font-weight:600;padding:12px 24px;box-shadow:0 6px 0 var(--ungu-900);
+  transition:transform .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.btn-primary:hover{background:var(--ungu-400)}
+.btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ungu-900)}
+.pin-hint{margin-top:18px;font-size:15px}
+
+/* ---------- MENU ---------- */
+.menu-head{text-align:center;margin-top:5dvh}
+.menu-eyebrow{font-size:15px;font-weight:600;color:var(--pink-benang);letter-spacing:.04em}
+.menu-title{font-size:clamp(32px,9vw,48px);font-weight:700;margin-top:6px}
+.menu-sub{margin-top:8px;font-size:17px}
+.menu-grid{
+  max-width:640px;margin:30px auto 0;display:grid;grid-template-columns:1fr;gap:16px;
+}
+.menu-card{
+  min-height:128px;text-decoration:none;background:var(--putih);border-radius:26px;
+  box-shadow:var(--bayangan);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:20px;text-align:center;transition:transform .2s ease;
+}
+.menu-card:nth-child(odd){transform:rotate(-1.6deg)}
+.menu-card:nth-child(even){transform:rotate(1.6deg);background:var(--ungu-50)}
+.menu-card:hover,.menu-card:focus-visible{transform:rotate(0) scale(1.03)}
+.menu-icon{font-size:42px;line-height:1.1}
+.menu-name{font-size:23px;font-weight:600}
+.menu-desc{font-size:15px;opacity:.85}
+
+/* ---------- Topbar & judul halaman ---------- */
+.topbar{
+  max-width:900px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.btn-back,.btn-mute{
+  min-width:44px;min-height:44px;border:none;border-radius:999px;background:var(--putih);
+  color:var(--ungu-900);box-shadow:var(--bayangan);font-size:16px;font-weight:600;
+  padding:10px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-back:active,.btn-mute:active{transform:scale(.96)}
+.page-head{max-width:900px;margin:6px auto 20px;text-align:center}
+.page-head h2{font-size:clamp(28px,7vw,38px);font-weight:700}
+.page-head p{margin-top:6px;font-size:16px}
+
+/* ---------- CERITA KITA ---------- */
+.board{
+  position:relative;max-width:900px;margin:0 auto;border-radius:30px;
+  background-color:var(--ungu-100);
+  background-image:radial-gradient(rgba(255,255,255,.55) 2.5px,transparent 2.6px);
+  background-size:26px 26px;
+  box-shadow:inset 0 0 0 3px rgba(83,74,183,.18),var(--bayangan);
+  padding:34px 16px 12px;overflow:hidden;
+}
+.thread-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.memory-list{position:relative;z-index:1;display:flex;flex-direction:column}
+.memory{width:min(86%,350px);margin:0 0 52px;opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s ease;cursor:pointer}
+.memory:nth-child(odd){align-self:flex-start}
+.memory:nth-child(even){align-self:flex-end}
+.memory.visible{opacity:1;transform:translateY(0)}
+.memory.zoomed .polaroid{transform:rotate(0deg) scale(1.07);z-index:5}
+.polaroid{
+  position:relative;background:var(--putih);padding:12px 12px 10px;border-radius:8px;
+  box-shadow:0 14px 28px rgba(38,33,92,.28);transform:rotate(var(--tilt,0deg));
+  transition:transform .25s ease;margin:0;
+}
+.memory:hover .polaroid,.memory:focus-visible .polaroid{transform:rotate(0deg) scale(1.04)}
+.pin-dot{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);z-index:6;
+  width:28px;height:28px;border-radius:50%;border:3px solid var(--putih);
+  background:radial-gradient(circle at 35% 30%,#f28b82,var(--pin-merah) 65%);
+  box-shadow:0 4px 8px rgba(38,33,92,.4);
+}
+.photo-frame{
+  position:relative;aspect-ratio:4/5;background:var(--ungu-200);border-radius:5px;overflow:hidden;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-fallback{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;
+  text-align:center;padding:16px;color:var(--ungu-900);font-size:15px;
+}
+.photo-fallback span{font-size:58px}
+.polaroid-caption{
+  font-family:"Caveat",cursive;font-size:23px;font-weight:700;text-align:center;
+  padding:8px 4px 2px;color:var(--ungu-900);line-height:1.2;
+}
+.sticky-note{
+  position:relative;width:82%;margin:-16px auto 0;padding:20px 16px 14px;border-radius:4px;
+  box-shadow:0 10px 18px rgba(38,33,92,.22);transform:rotate(2deg);text-align:center;
+}
+.sticky-note::before{
+  content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:78px;height:22px;background:rgba(255,255,255,.65);border-radius:2px;
+}
+.sticky-note.note-kuning{background:var(--kertas-kuning)}
+.sticky-note.note-pink{background:var(--kertas-pink);transform:rotate(-2deg)}
+.note-date{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.note-text{font-family:"Caveat",cursive;font-size:22px;line-height:1.3;margin-top:5px}
+
+/* ---------- BIRTHDAY ---------- */
+.screen-birthday{
+  background:linear-gradient(180deg,var(--ungu-600) 0%,var(--ungu-900) 100%);
+  color:var(--putih);overflow:hidden;
+}
+#confettiCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.balloons{position:absolute;inset:0;pointer-events:none;z-index:1}
+.balloon{
+  position:absolute;bottom:-130px;width:54px;height:68px;
+  border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+  background:var(--warna,var(--pink-benang));opacity:.92;
+  animation:terbang linear infinite;
+}
+.balloon::after{
+  content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--warna,var(--pink-benang));
+}
+@keyframes terbang{from{transform:translateY(0)}to{transform:translateY(-115dvh)}}
+.birthday-center{position:relative;z-index:3;text-align:center;max-width:600px;margin:8dvh auto 0}
+.birthday-title{
+  font-size:clamp(34px,10vw,58px);font-weight:700;line-height:1.12;
+  text-shadow:0 4px 0 rgba(38,33,92,.45);animation:pop .6s ease both;
+  overflow:visible;
+}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.birthday-sub{
+  font-size:clamp(34px,11vw,58px);font-weight:700;line-height:1.12;
+  text-shadow:0 4px 0 rgba(38,33,92,.45);animation:pop .6s ease both;
+  overflow:visible;
+}
+.cake{margin:75px auto 0;width:220px;position:relative;display:flex;flex-direction:column;align-items:center}
+.candle{
+  width:56px;height:76px;background:transparent;border:none;position:relative;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0;
+}
+.flame{
+  width:20px;height:30px;margin-bottom:2px;
+  background:radial-gradient(circle at 50% 75%,#fff3b0 0%,#ffb703 45%,#fb8500 100%);
+  border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform-origin:50% 100%;animation:kedip .35s ease-in-out infinite alternate;
+  transition:opacity .25s ease,transform .25s ease;
+}
+@keyframes kedip{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.1) rotate(2deg)}}
+.candle-stick{
+  width:13px;height:42px;border-radius:4px;
+  background:repeating-linear-gradient(45deg,var(--kertas-pink) 0 7px,var(--putih) 7px 14px);
+  box-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+.candle.blown .flame{opacity:0;transform:scale(.1)}
+.cake-layer{position:relative;z-index:2;border-radius:12px;box-shadow:inset 0 -8px 0 rgba(38,33,92,.15),0 4px 8px rgba(0,0,0,.25)}
+.layer-top{width:118px;height:40px;background:var(--kertas-pink)}
+.layer-mid{width:162px;height:46px;background:var(--putih)}
+.layer-bottom{width:208px;height:52px;background:var(--ungu-200)}
+.cake-plate{width:238px;height:16px;margin-top:-4px;background:var(--kertas-kuning);border-radius:50%;box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.candle-hint{margin-top:22px;font-size:16px}
+.birthday-wish{
+  display:inline-block;margin-top:18px;background:var(--putih);color:var(--ungu-900);
+  font-size:19px;font-weight:500;line-height:1.45;border-radius:22px;padding:16px 22px;
+  box-shadow:var(--bayangan);max-width:420px;
+}
+
+/* ---------- LETTER ---------- */
+.envelope-wrap{max-width:560px;margin:0 auto;text-align:center}
+.envelope{
+  position:relative;width:min(100%,360px);height:230px;border:none;border-radius:14px;
+  background:var(--ungu-400);box-shadow:var(--bayangan);overflow:hidden;padding:0;
+}
+.env-paper{
+  position:absolute;left:9%;right:9%;top:16%;height:66%;background:var(--putih);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  transform:translateY(38%);transition:transform .5s ease;box-shadow:0 4px 12px rgba(38,33,92,.3);
+}
+.envelope.open .env-paper{transform:translateY(-6%)}
+.env-flap{
+  position:absolute;inset:0;background:var(--ungu-600);
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  transform-origin:top center;transition:transform .5s ease;z-index:3;
+}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.env-seal{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;
+  width:52px;height:52px;border-radius:50%;background:var(--pink-benang);color:var(--putih);
+  display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 10px rgba(38,33,92,.35);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.envelope-hint{margin-top:16px;font-size:16px}
+.letter-paper{
+  margin-top:22px;background:var(--putih);border-radius:18px;box-shadow:var(--bayangan);
+  padding:28px 24px;text-align:left;max-height:58dvh;overflow-y:auto;
+  font-size:17px;line-height:1.75;color:#37306b;
+}
+.letter-paper p{margin:0 0 16px}
+.letter-salam{font-weight:600;font-size:19px;color:var(--ungu-900)}
+.letter-sign{white-space:pre-line;font-family:"Caveat",cursive;font-size:26px;font-weight:700;color:var(--ungu-900);margin-bottom:0 !important}
+
+/* ---------- LAGU ---------- */
+.song-list{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.song-card{
+  background:var(--putih);border-radius:24px;box-shadow:var(--bayangan);padding:20px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.song-card.playing{outline:3px solid var(--pink-benang)}
+.song-title{font-size:21px;font-weight:600}
+.song-artist{font-size:15px;color:var(--ungu-600);font-weight:500}
+.song-reason{font-family:"Caveat",cursive;font-size:21px;line-height:1.35}
+.btn-play{
+  align-self:flex-start;min-width:44px;min-height:44px;margin-top:6px;border:none;border-radius:999px;
+  background:var(--ungu-600);color:var(--putih);font-size:16px;font-weight:600;
+  padding:11px 22px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:background .15s ease,transform .15s ease;
+}
+.btn-play:hover{background:var(--ungu-400)}
+.btn-play:active{transform:scale(.96)}
+.btn-play.playing{background:var(--pink-benang)}
+.btn-play[disabled]{background:var(--ungu-200);color:var(--ungu-900);cursor:default}
+.lagu-note{text-align:center;margin-top:22px;font-size:15px}
+
+/* ---------- Breakpoints ---------- */
+@media (min-width:600px){
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .memory{width:min(72%,380px)}
+  .board{padding:40px 30px 16px}
+}
+@media (min-width:900px){
+  .menu-grid{grid-template-columns:1fr 1fr;max-width:720px}
+  .memory{width:400px}
+  .menu-card{min-height:150px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .screen.active,.gift-emoji,.decor-item,.birthday-title,.flame{animation:none}
+  .balloon{animation:none;bottom:auto;top:8%}
+  .memory{opacity:1;transform:none;transition:none}
+  .pin-card.shake{animation:none}
+  .menu-card,.polaroid,.env-paper,.env-flap{transition:none}
+}
+
+/* ============================================================
+   REVISI 2 — PIN lockscreen, amplop menghilang, Birthday meriah.
+   Cerita Kita SENGAJA tetap layout awal (vertikal zig-zag).
+   ============================================================ */
+
+body{overflow-x:hidden}
+img{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Bug lama: `display` author menimpa atribut hidden */
+.photo-fallback[hidden]{display:none}
+.photo-frame img[hidden]{display:none}
+
+/* ---------- PIN ala kunci layar HP ---------- */
+.screen-pin{
+  overflow:hidden;color:var(--putih);
+  background:
+    radial-gradient(circle at 18% 12%,rgba(250,199,117,.35),transparent 34%),
+    radial-gradient(circle at 85% 82%,rgba(212,83,126,.40),transparent 38%),
+    linear-gradient(165deg,var(--ungu-400) 0%,var(--ungu-600) 52%,var(--ungu-900) 100%);
+}
+.pin-wrap{position:relative;z-index:2;width:min(420px,100%);margin:5dvh auto 0;text-align:center}
+.pin-clock{font-size:clamp(58px,15vw,82px);font-weight:600;line-height:1;text-shadow:0 4px 18px rgba(38,33,92,.45)}
+.pin-date{margin-top:6px;font-size:17px;opacity:.92}
+.screen-pin .gift-emoji{
+  width:86px;height:86px;margin:20px auto 0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:42px;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);
+  box-shadow:0 10px 24px rgba(38,33,92,.35);
+}
+.screen-pin .pin-title{color:var(--putih);font-size:clamp(26px,7vw,34px)}
+.screen-pin .pin-sub{opacity:.92}
+.pin-dots{display:flex;gap:18px;justify-content:center;margin:24px 0 4px;min-height:22px}
+.pin-dot-ind{
+  width:17px;height:17px;border-radius:50%;border:3px solid var(--putih);
+  background:transparent;transition:background .18s ease,transform .18s ease;
+}
+.pin-dot-ind.filled{background:var(--putih);transform:scale(1.14);box-shadow:0 0 12px rgba(255,255,255,.75)}
+.pin-dots.shake{animation:getar .4s ease}
+#pinInput.pin-input-hidden{
+  position:absolute;left:50%;top:0;width:1px;height:1px;min-height:0;padding:0;
+  border:0;opacity:0;pointer-events:none;background:transparent;
+}
+.keypad{
+  width:min(310px,88vw);margin:16px auto 0;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;justify-items:center;
+}
+.pin-key{
+  width:min(76px,22vw);aspect-ratio:1/1;min-height:64px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);
+  color:var(--putih);font-size:30px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform .12s ease,background .12s ease;
+}
+.pin-key:hover{background:rgba(255,255,255,.28)}
+.pin-key:active{transform:scale(.92);background:var(--pink-benang)}
+.pin-key-delete{font-size:25px;background:transparent;border-color:transparent}
+.pin-key-delete:active{background:rgba(255,255,255,.25)}
+.pin-key-spacer{width:min(76px,22vw);aspect-ratio:1/1}
+.screen-pin .pin-hint{color:var(--putih);opacity:.88;margin-top:20px}
+.pin-side{display:none}
+@media (min-width:900px){
+  .pin-wrap{margin-top:6dvh}
+  .pin-wrap{background:rgba(38,33,92,.22);border:1.5px solid rgba(255,255,255,.28);
+    border-radius:40px;padding:32px 26px 28px;box-shadow:0 24px 60px rgba(38,33,92,.40)}
+  .pin-side{
+    display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;top:24%;z-index:1;
+    width:152px;padding:18px 12px;background:var(--putih);color:var(--ungu-900);
+    border-radius:18px;box-shadow:var(--bayangan);text-align:center;
+  }
+  .pin-side span{font-size:44px}
+  .pin-side small{font-family:"Caveat",cursive;font-size:21px;font-weight:700}
+  .pin-side-left{left:calc(50% - 372px);transform:rotate(-7deg)}
+  .pin-side-right{right:calc(50% - 372px);transform:rotate(6deg)}
+}
+@media (max-width:380px){
+  .keypad{gap:10px 12px}
+  .pin-key{font-size:26px;min-height:60px}
+}
+
+/* ---------- LETTER: amplop terbuka lalu menghilang ---------- */
+.envelope{background:transparent;box-shadow:none;overflow:visible;transition:opacity .5s ease,transform .5s ease}
+.envelope.gone{opacity:0;transform:scale(.82) translateY(16px);pointer-events:none}
+.env-body{position:absolute;inset:0;z-index:0;background:var(--ungu-400);border-radius:14px;box-shadow:var(--bayangan)}
+.env-paper{z-index:1;top:13%;transform:translateY(26%);transition:transform .6s ease .18s}
+.envelope.open .env-paper{transform:translateY(-36%)}
+.env-front{
+  position:absolute;inset:0;z-index:2;background:var(--ungu-200);
+  clip-path:polygon(0 40%,50% 66%,100% 40%,100% 100%,0 100%);
+  border-bottom-left-radius:14px;border-bottom-right-radius:14px;
+}
+.env-flap{z-index:3}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env-seal{z-index:4}
+.letter-paper{position:relative;animation:suratMasuk .55s ease both}
+@keyframes suratMasuk{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-close{
+  float:right;margin:0 0 12px 12px;min-width:44px;min-height:44px;border:none;border-radius:999px;
+  background:var(--ungu-50);color:var(--ungu-900);box-shadow:var(--bayangan);
+  font-size:15px;font-weight:600;padding:10px 16px;
+}
+
+/* ---------- BIRTHDAY lebih meriah ---------- */
+.screen-birthday .topbar{position:relative;z-index:6}
+.bunting{position:absolute;top:66px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:3px;pointer-events:none}
+.bunting-flag{
+  width:clamp(18px,3.4vw,27px);height:36px;background:var(--warna,var(--pink-benang));
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;animation:ayun 2.6s ease-in-out infinite alternate;
+}
+@keyframes ayun{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.birthday-notes{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.note-float{position:absolute;bottom:-44px;font-size:25px;opacity:0;animation:noteTerbang 10s linear infinite}
+@keyframes noteTerbang{
+  0%{opacity:0;transform:translate(0,0) rotate(-8deg)}
+  14%{opacity:.95}
+  100%{opacity:0;transform:translate(34px,-108dvh) rotate(16deg)}
+}
+.title-letter{display:inline-block;color:var(--warna,var(--putih));animation:hurufLoncat .85s ease-in-out infinite alternate}
+@keyframes hurufLoncat{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-8px) rotate(1.5deg)}}
+.cake.celebrate{animation:cakeLoncat .65s ease}
+@keyframes cakeLoncat{0%{transform:scale(1)}35%{transform:scale(1.07) rotate(-1.5deg)}70%{transform:scale(1.04) rotate(1.5deg)}100%{transform:scale(1)}}
+.candle:not(.blown) .flame{filter:drop-shadow(0 0 10px rgba(255,183,3,.95))}
+
+@media (prefers-reduced-motion: reduce){
+  .title-letter,.bunting-flag,.note-float,.cake.celebrate,.letter-paper{animation:none}
+  .envelope,.env-paper,.env-flap,.pin-key{transition:none}
+  .pin-dots.shake{animation:none}
+}
+
+/* ============================================================
+   REVISI 3 — Birthday: Perjalanan Kecil Menuju Lilin (A+C)
+   Pembuka → balon kenangan/harapan → kue → tiup lilin (tahan)
+   → cahaya hangat + kartu ucapan + foto penutup.
+   ============================================================ */
+
+.warm-glow{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 42%,rgba(250,199,117,.55),rgba(212,83,126,.18) 46%,transparent 68%);
+  transition:opacity 1.2s ease;
+}
+.screen-birthday.lights-warm .warm-glow{opacity:1}
+
+.birthday-intro{padding-top:9dvh;text-align:center;animation:suratMasuk .55s ease both}
+.intro-stars{font-size:24px;letter-spacing:.3em}
+.intro-text{
+  font-family:"Caveat",cursive;font-size:clamp(29px,8vw,40px);font-weight:700;
+  line-height:1.35;max-width:460px;margin:16px auto 24px;text-shadow:0 3px 0 rgba(38,33,92,.45);
+}
+.birthday-start{box-shadow:0 6px 0 rgba(38,33,92,.55)}
+.birthday-journey{margin-top:3dvh;text-align:center;animation:suratMasuk .55s ease both}
+.journey-title{font-size:clamp(24px,6.5vw,32px);font-weight:700;text-shadow:0 3px 0 rgba(38,33,92,.45)}
+.journey-sub{margin-top:8px;font-size:16px;opacity:.94}
+.journey-balloons{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;margin-top:22px}
+.journey-balloon{
+  width:min(31%,148px);min-width:88px;min-height:44px;padding:8px 4px;
+  background:none;border:none;color:var(--putih);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hope-balloon-shape{
+  width:56px;height:72px;position:relative;
+  border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+  background:var(--warna,var(--pink-benang));box-shadow:inset -8px -8px 0 rgba(38,33,92,.16);
+  animation:balonJoget 2.6s ease-in-out infinite alternate;
+}
+.hope-balloon-shape::after{
+  content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-bottom:10px solid var(--warna,var(--pink-benang));
+}
+@keyframes balonJoget{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-9px) rotate(3deg)}}
+.journey-balloon.popped .hope-balloon-shape{animation:balonMeletup .45s ease forwards}
+@keyframes balonMeletup{0%{transform:scale(1);opacity:1}45%{transform:scale(1.35) rotate(6deg);opacity:1}100%{transform:scale(.2) rotate(-14deg);opacity:0}}
+.journey-photo{
+  width:80px;aspect-ratio:4/5;background:var(--putih);padding:5px;border-radius:6px;
+  box-shadow:0 8px 16px rgba(38,33,92,.35);transform:rotate(var(--tilt,0deg));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.journey-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+.journey-photo-fallback{font-size:30px}
+.journey-photo-fallback[hidden]{display:none}
+.journey-photo img[hidden]{display:none}
+.journey-caption{font-family:"Caveat",cursive;font-size:18px;font-weight:700;line-height:1.2}
+.hope-text{display:none;width:142px;background:var(--putih);color:var(--ungu-900);
+  border-radius:14px;padding:10px 12px;font-family:"Caveat",cursive;font-size:20px;line-height:1.3;
+  box-shadow:var(--bayangan)}
+.journey-balloon.popped .hope-text{display:block;animation:suratMasuk .45s ease both}
+.birthday-next{margin-top:20px}
+.birthday-stage-cake{animation:suratMasuk .55s ease both}
+.candle{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.candle.holding .flame{animation:tiupCepat .16s ease-in-out infinite alternate}
+@keyframes tiupCepat{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.72,.58) rotate(-13deg)}}
+.birthday-photo{
+  width:min(240px,72vw);margin:24px auto 0;background:var(--putih);padding:10px 10px 6px;
+  border-radius:10px;transform:rotate(-2deg);box-shadow:0 16px 32px rgba(38,33,92,.40);
+  animation:suratMasuk .6s ease both;
+}
+.birthday-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:5px}
+.birthday-photo figcaption{font-family:"Caveat",cursive;font-size:22px;font-weight:700;color:var(--ungu-900);padding:7px 4px 3px;line-height:1.25}
+.btn-birthday-letter{
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;
+  padding:12px 26px;border-radius:999px;background:var(--pink-benang);color:var(--putih);
+  text-decoration:none;font-size:17px;font-weight:600;box-shadow:0 6px 0 rgba(38,33,92,.55);
+}
+.btn-birthday-letter:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(38,33,92,.55)}
+
+@media (prefers-reduced-motion: reduce){
+  .birthday-intro,.birthday-journey,.birthday-stage-cake,.birthday-photo,
+  .journey-balloon.popped .hope-text{animation:none}
+  .hope-balloon-shape,.journey-balloon.popped .hope-balloon-shape{animation:none}
+  .journey-balloon.popped .hope-balloon-shape{opacity:0}
+  .candle.holding .flame{animation:none}
+  .warm-glow{transition:none}
+}
+
+/* ============================================================
+   REVISI 4 — Anti-kaku: timing tak beraturan, easing spring,
+   pendulum/gantung, jalur melengkung. Balon digambar SVG utuh
+   (gradasi + highlight + simpul + tali), bukan oval polos.
+   ============================================================ */
+
+/* Balon SVG (latar & balon harapan) */
+.balloon{background:none;aspect-ratio:100/158}
+.balloon::after{display:none}
+.balloon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 14px rgba(38,33,92,.30))}
+.hope-balloon-shape{width:64px;height:auto;aspect-ratio:100/158;background:none;box-shadow:none;border-radius:0}
+.hope-balloon-shape::after{display:none}
+.hope-balloon-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(38,33,92,.35))}
+@keyframes terbang{
+  0%{transform:translate(0,0) rotate(-3deg)}
+  25%{transform:translate(16px,-28dvh) rotate(4deg)}
+  50%{transform:translate(-12px,-55dvh) rotate(-4deg)}
+  75%{transform:translate(18px,-82dvh) rotate(3deg)}
+  100%{transform:translate(-5px,-118dvh) rotate(-2deg)}
+}
+@keyframes noteTerbang{
+  0%{opacity:0;transform:translate(0,0) rotate(-10deg)}
+  12%{opacity:.95}
+  35%{transform:translate(-16px,-36dvh) rotate(9deg)}
+  65%{transform:translate(20px,-70dvh) rotate(-12deg)}
+  100%{opacity:0;transform:translate(-8px,-108dvh) rotate(14deg)}
+}
+
+/* Huruf judul: masuk bergelombang (spring) lalu melambai pelan tak beraturan */
+.title-letter{animation:hurufMasuk .7s cubic-bezier(.34,1.56,.64,1) var(--del,0s) both}
+.title-letter.idle{animation:hurufMelambai var(--dur,2.8s) ease-in-out infinite alternate}
+@keyframes hurufMasuk{
+  0%{opacity:0;transform:translateY(34px) scale(.6) rotate(var(--rot,-6deg))}
+  60%{opacity:1;transform:translateY(-8px) scale(1.08) rotate(calc(var(--rot,-6deg) * -0.5))}
+  78%{transform:translateY(3px) scale(.96,1.05) rotate(0deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+}
+@keyframes hurufMelambai{
+  from{transform:translateY(0) rotate(calc(var(--rot,3deg) * -1))}
+  to{transform:translateY(var(--amp,-6px)) rotate(var(--rot,3deg))}
+}
+
+/* Balon harapan: masuk berjenjang + posisi tak sejajar + foto bergoyang gantung */
+.journey-balloon{animation:balonMasuk .8s cubic-bezier(.34,1.56,.64,1) both}
+.journey-balloon:nth-child(1){animation-delay:.05s;margin-top:4px}
+.journey-balloon:nth-child(2){animation-delay:.24s;margin-top:28px}
+.journey-balloon:nth-child(3){animation-delay:.43s;margin-top:10px}
+.journey-balloon:nth-child(4){animation-delay:.16s;margin-top:22px}
+.journey-balloon:nth-child(5){animation-delay:.36s;margin-top:2px}
+.journey-balloon:nth-child(6){animation-delay:.55s;margin-top:18px}
+@keyframes balonMasuk{
+  0%{opacity:0;transform:translateY(38px) rotate(-5deg) scale(.92)}
+  60%{opacity:1;transform:translateY(-6px) rotate(2deg) scale(1.03)}
+  100%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+}
+.journey-photo{transform-origin:top center;animation:fotoAyun 3.6s ease-in-out infinite alternate}
+.journey-balloon:nth-child(2) .journey-photo{animation-duration:4.4s;animation-delay:-1.4s}
+.journey-balloon:nth-child(3) .journey-photo{animation-duration:3.1s;animation-delay:-.7s}
+.journey-balloon:nth-child(4) .journey-photo{animation-duration:4s;animation-delay:-2s}
+@keyframes fotoAyun{
+  from{transform:rotate(calc(var(--tilt,-3deg) - 3.5deg)) translateY(0)}
+  to{transform:rotate(calc(var(--tilt,-3deg) + 3.5deg)) translateY(3px)}
+}
+.journey-balloon.popped .hope-balloon-shape{animation:balonMeletupSpring .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes balonMeletupSpring{
+  0%{transform:scale(1) rotate(0deg);opacity:1}
+  35%{transform:scale(1.45) rotate(10deg);opacity:1}
+  100%{transform:scale(.1) rotate(-24deg) translateY(-12px);opacity:0}
+}
+.journey-balloon.popped .hope-text{animation:hopePop .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes hopePop{
+  0%{opacity:0;transform:scale(.6) translateY(12px) rotate(-3deg)}
+  60%{opacity:1;transform:scale(1.07) translateY(-2px) rotate(1deg)}
+  100%{opacity:1;transform:scale(1) translateY(0) rotate(0deg)}
+}
+
+/* Bunting: melengkung seperti digantung, tiap bendera timing beda */
+.bunting{display:block;height:96px}
+.bunting-flag{position:absolute;animation:ayun var(--dur,3s) ease-in-out var(--del,0s) infinite alternate}
+
+/* Api lilin: kedip tak beraturan */
+.flame{animation:apiLiar .9s ease-in-out infinite alternate}
+@keyframes apiLiar{
+  0%{transform:scale(1,1) rotate(-3deg)}
+  30%{transform:scale(.92,1.12) rotate(4deg)}
+  55%{transform:scale(1.08,.88) rotate(-6deg)}
+  80%{transform:scale(.96,1.05) rotate(2deg)}
+  100%{transform:scale(1.04,.94) rotate(-2deg)}
+}
+
+/* Kue tersusun dengan spring berjenjang */
+.birthday-stage-cake .cake-layer{animation:lapisNaik .7s cubic-bezier(.34,1.56,.64,1) both}
+.birthday-stage-cake .layer-top{animation-delay:.05s}
+.birthday-stage-cake .layer-mid{animation-delay:.19s}
+.birthday-stage-cake .layer-bottom{animation-delay:.33s}
+.birthday-stage-cake .candle{animation:lapisNaik .6s cubic-bezier(.34,1.56,.64,1) .48s both}
+@keyframes lapisNaik{
+  0%{opacity:0;transform:translateY(20px) scale(.92)}
+  60%{opacity:1;transform:translateY(-4px) scale(1.03)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Foto penutup: masuk seperti polaroid yang digantung lalu berayun pelan */
+.birthday-photo{transform-origin:top center;animation:fotoGantungMasuk .95s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes fotoGantungMasuk{
+  0%{opacity:0;transform:translateY(26px) rotate(-7deg)}
+  55%{opacity:1;transform:translateY(-6px) rotate(3deg)}
+  78%{transform:translateY(2px) rotate(-1.5deg)}
+  100%{opacity:1;transform:translateY(0) rotate(-2deg)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .title-letter,.title-letter.idle,.journey-balloon,.journey-photo,
+  .journey-balloon.popped .hope-text,.bunting-flag,.flame,.balloon,
+  .note-float,.hope-balloon-shape,.birthday-stage-cake .cake-layer,
+  .birthday-stage-cake .candle,.birthday-photo{animation:none}
+}
+
+/* ============================================================
+   REVISI 5 — Balon harapan nyaman di HP: kartu gantung vertikal
+   satu per baris (balon + foto polaroid + caption), harapan
+   muncul membentang penuh di bawahnya. Di >=600px kembali
+   ke 3 kolom yang lebih lega. Balon kini bergambar SVG utuh.
+   ============================================================ */
+
+.balloon,.hope-balloon-shape{aspect-ratio:100/172}
+.balloon{height:auto}
+
+.journey-balloons{
+  flex-direction:column;align-items:stretch;gap:18px;
+  max-width:430px;margin-left:auto;margin-right:auto;position:relative;
+}
+.journey-balloons::before{
+  content:"";position:absolute;left:40px;top:10px;bottom:10px;z-index:0;
+  border-left:2px dashed rgba(255,255,255,.35);
+}
+.journey-balloon{
+  width:100%;min-width:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start;
+  text-align:left;background:rgba(38,33,92,.20);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:22px;padding:14px;gap:6px 14px;position:relative;z-index:1;
+}
+.journey-balloon:nth-child(1){margin-top:0}
+.journey-balloon:nth-child(2){margin-top:0}
+.journey-balloon:nth-child(3){margin-top:0}
+.journey-balloon:nth-child(4){margin-top:0}
+.journey-balloon:nth-child(5){margin-top:0}
+.journey-balloon:nth-child(6){margin-top:0}
+.hope-balloon-shape{width:54px;flex:0 0 54px}
+.journey-photo{width:86px;flex:0 0 86px}
+.journey-caption{flex:1;min-width:0;font-size:21px;padding-top:10px}
+.hope-text{flex-basis:100%;width:auto}
+
+@media (min-width:600px){
+  .journey-balloons{flex-direction:row;align-items:flex-start;justify-content:center;max-width:none}
+  .journey-balloons::before{display:none}
+  .journey-balloon{
+    width:min(31%,190px);flex-direction:column;align-items:center;text-align:center;
+    background:none;border:none;padding:8px 4px;
+  }
+  .journey-balloon:nth-child(1){margin-top:4px}
+  .journey-balloon:nth-child(2){margin-top:28px}
+  .journey-balloon:nth-child(3){margin-top:10px}
+  .journey-balloon:nth-child(4){margin-top:22px}
+  .journey-balloon:nth-child(5){margin-top:2px}
+  .journey-balloon:nth-child(6){margin-top:18px}
+  .hope-balloon-shape{width:84px;flex:none}
+  .journey-photo{width:118px;flex:none}
+  .journey-caption{flex:none;font-size:20px;padding-top:0}
+  .hope-text{width:182px;flex-basis:auto}
+}
+
+/* ============================================================
+   REVISI 6 — Kotak di belakang balon hilang (SVG polos tanpa
+   background persegi), latar diredupkan selama journey agar
+   kartu harapan bersih dibaca, bunting dikecilkan, dan
+   placeholder foto harapan tampil manis saat foto belum ada.
+   ============================================================ */
+
+.hope-balloon-shape{background:transparent}
+.journey-balloon{background:rgba(38,33,92,.48)}
+.bunting{top:52px;height:64px;transition:opacity .6s ease}
+.bunting-flag{height:24px}
+.balloons{transition:opacity .8s ease}
+.birthday-notes{transition:opacity .8s ease}
+#confettiCanvas{transition:opacity .6s ease}
+.screen-birthday.journey-active .balloons{opacity:.15}
+.screen-birthday.journey-active .birthday-notes{opacity:.3}
+.screen-birthday.journey-active .bunting{opacity:0}
+.screen-birthday.journey-active #confettiCanvas{opacity:.35}
+.journey-photo-fallback{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  width:100%;height:100%;font-size:40px;
+  background:radial-gradient(circle at 50% 38%,var(--putih),var(--ungu-100));
+}
+.journey-photo-fallback::after{
+  content:"foto menyusul";font-family:"Caveat",cursive;font-size:17px;font-weight:700;color:var(--ungu-900);
+}
+
+/* ============================================================
+   REVISI 7 — Cerita Kita lebih interaktif (layout awal tetap):
+   popup foto dengan animasi spring masuk/keluar + geser
+   antar-kenangan, progress kenangan yang sudah dibuka.
+   Pin polaroid SENGAJA tidak diubah sama sekali.
+   ============================================================ */
+
+.sticky-note{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.memory:hover .sticky-note,.memory:focus-visible .sticky-note{transform:rotate(0deg) scale(1.045)}
+
+@media (prefers-reduced-motion: reduce){
+  .progress-fill,.sticky-note{transition:none}
+}
+
+/* ============================================================
+   REVISI 8 — Polaroid Cerita Kita dibuat hidup DI PAPANnya
+   (tanpa popup): berayun masuk dari titik pin, miring
+   mengikuti kursor/sentuhan, terangkat dengan spring saat
+   diketuk, dan foto nge-zoom di dalam frame. Transform-
+   origin tepat di pin, jadi simpul benang tetap pas dan
+   pin polaroid tidak berubah sama sekali.
+   ============================================================ */
+
+.polaroid{
+  transform-origin:50% 2px;
+  transform:perspective(750px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--tilt,0deg));
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease;
+}
+.polaroid.tilt-active{transition:transform .08s linear}
+.memory:hover .polaroid,.memory:focus-visible .polaroid{
+  transform:perspective(750px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(0deg) scale(1.045);
+}
+.memory.visible .polaroid{animation:polaroidMasuk .9s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes polaroidMasuk{
+  0%{transform:perspective(750px) rotate(calc(var(--tilt,0deg) - 8deg)) translateY(-16px)}
+  55%{transform:perspective(750px) rotate(calc(var(--tilt,0deg) + 3deg)) translateY(3px)}
+  75%{transform:perspective(750px) rotate(calc(var(--tilt,0deg) - 1.5deg)) translateY(0)}
+  100%{transform:perspective(750px) rotate(var(--tilt,0deg))}
+}
+.memory.lifted{z-index:5}
+.memory.lifted .polaroid{
+  transform:perspective(750px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(0deg) scale(1.07) translateY(-6px);
+  box-shadow:0 24px 44px rgba(38,33,92,.38);
+}
+.photo-frame img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.memory.lifted .photo-frame img{transform:scale(1.09)}
+.memory.lifted .sticky-note{transform:rotate(0deg) scale(1.06)}
+
+@media (prefers-reduced-motion: reduce){
+  .memory.visible .polaroid{animation:none}
+  .polaroid{transition:none}
+  .photo-frame img{transition:none}
+}
+
+/* REVISI 9 — Bagian bawah polaroid terlihat penuh saat diketuk:
+   polaroid terangkat naik di atas kertas tempelnya (z-index),
+   kertas tempel turun sedikit, zoom foto dikurangi & berpusat
+   agak ke atas supaya bawah foto tidak terpotong. */
+.memory.lifted .polaroid{z-index:6}
+.memory.lifted .sticky-note{transform:rotate(0deg) scale(1.04) translateY(8px);position:relative;z-index:1}
+.photo-frame img{transform-origin:50% 40%}
+.memory.lifted .photo-frame img{transform:scale(1.05)}
