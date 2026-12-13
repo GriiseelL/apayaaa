@@ -60,13 +60,13 @@ const CONFIG = {
       foto: "data/img/six.webp"
     },
     {
-      tanggal: "24yaa/07/2026",
+      tanggal: "23/07/2026",
       judul: "h-1",
       teks: "antara seneng mbe sedih, pas pulang malah kenak punishment wkwk, pas tidur ws nanges ga mood.",
       foto: "data/img/seven.webp"
     },
     {
-      tanggal: "23/07/2026",
+      tanggal: "24/07/2026",
       judul: "the day..",
       teks: "WES KEJER GA MOOD, iku mukak ws bengep ga rupo.",
       foto: "data/img/eight.webp"
